@@ -1256,7 +1256,7 @@ IfWinNotExist, ahk_class Premiere Pro
 	;Adobe Premiere Pro CC 2017
 	; Run, C:\Program Files\Adobe\Adobe Premiere Pro CC 2017\Adobe Premiere Pro.exe ;if you have more than one version installed, you'll have to specify exactly which one you want to open.
 	;Run, Adobe Premiere Pro.exe
-	Run, C:\Program Files\Adobe\Adobe Premiere Pro 2024\Adobe Premiere Pro.exe
+	Run, C:\Program Files\Adobe\Adobe Premiere Pro 2026\Adobe Premiere Pro.exe
 	}
 if WinActive("ahk_class Premiere Pro")
 	{
@@ -1552,6 +1552,12 @@ if theCLASS = ahk_class Chrome_WidgetWin_1
 		{	
 		SetTitleMatchMode, 2
 		WinActivate, Slack |
+	
+		}
+	if theEXE = Roam.exe
+		{	
+		SetTitleMatchMode, 2
+		WinActivate, AInbox
 	
 		}
 	if theEXE = vivaldi.exe
@@ -2629,12 +2635,12 @@ return
 ; ;PostMessage, 0x111, 30213,,, ahk_class CabinetWClass ; Date modified
 ; return
 
-^3::
-sendinput, /c
-sendinput, {ENTER}
-sleep 200
-sendinput, You now have 3 seats. 3rd third
-sleep 200
-sendinput, {ENTER}
-return
+; ^3::
+; sendinput, /c
+; sendinput, {ENTER}
+; sleep 200
+; sendinput, You now have 3 seats. 3rd third
+; sleep 200
+; sendinput, {ENTER}
+; return
 

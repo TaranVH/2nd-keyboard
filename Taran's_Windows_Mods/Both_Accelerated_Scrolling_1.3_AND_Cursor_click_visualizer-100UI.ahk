@@ -90,7 +90,8 @@ distance := 0
 vmax := 1
 
 
-
+#if not (WinActive("ahk_exe blender.exe"))
+	;Blender's scroll to zoom is already suficciently fast, so I do NOT want acellerated scrolling while using Blender.
 
 ; Key bindings
 

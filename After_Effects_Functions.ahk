@@ -49,12 +49,12 @@ CoordMode Mouse, window
 
 If open = 1
 	{
-	ImageSearch, FoundX, FoundY, 0, yPos-expanseUp, rightedge, yPos+expanseDown, %A_WorkingDir%\AE_down.png
+	ImageSearch, FoundX, FoundY, 0, yPos-expanseUp, rightedge, yPos+expanseDown, %A_WorkingDir%\AE_down_2026_1.png
 
+	if ErrorLevel = 1 ;if that was unable to find it, try again with another image. These ones have lighter backgrounds, since AE does that under some circumstances.
+		ImageSearch, FoundX, FoundY, 0, yPos-expanseUp, rightedge, yPos+expanseDown, *2 %A_WorkingDir%\AE_down_2026_2.png
 	if ErrorLevel = 1 ;if that was unable to find it, try again with another image
-		ImageSearch, FoundX, FoundY, 0, yPos-expanseUp, rightedge, yPos+expanseDown, *2 %A_WorkingDir%\AE_down2.png
-	if ErrorLevel = 1 ;if that was unable to find it, try again with another image
-		ImageSearch, FoundX, FoundY, 0, yPos-expanseUp, rightedge, yPos+expanseDown, *5 %A_WorkingDir%\AE_down3.png
+		ImageSearch, FoundX, FoundY, 0, yPos-expanseUp, rightedge, yPos+expanseDown, *5 %A_WorkingDir%\AE_down_2026_3.png
 
 	if ErrorLevel = 0
 		{
@@ -70,12 +70,12 @@ If open = 1
 else if open = 0
 	{
 
-	ImageSearch, FoundX, FoundY, 0, yPos-expanseUp, rightedge, yPos+expanseDown, %A_WorkingDir%\AE_right.png
+	ImageSearch, FoundX, FoundY, 0, yPos-expanseUp, rightedge, yPos+expanseDown, %A_WorkingDir%\AE_right_2026_1.png
 
 	if ErrorLevel = 1 ;if that was unable to find it, try again with another image
-		ImageSearch, FoundX, FoundY, 0, yPos-expanseUp, rightedge, yPos+expanseDown, *2 %A_WorkingDir%\AE_right2.png
+		ImageSearch, FoundX, FoundY, 0, yPos-expanseUp, rightedge, yPos+expanseDown, *2 %A_WorkingDir%\AE_right_2026_2.png
 	if ErrorLevel = 1 ;if that was unable to find it, try again with another image
-		ImageSearch, FoundX, FoundY, 0, yPos-expanseUp, rightedge, yPos+expanseDown, *5 %A_WorkingDir%\AE_right3.png
+		ImageSearch, FoundX, FoundY, 0, yPos-expanseUp, rightedge, yPos+expanseDown, *5 %A_WorkingDir%\AE_right_2026_3.png
 		
 	if ErrorLevel = 0
 		{

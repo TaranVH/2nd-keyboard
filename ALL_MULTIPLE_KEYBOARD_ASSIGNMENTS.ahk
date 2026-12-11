@@ -734,9 +734,14 @@ numpadleft::
 numpad4::send, ^{F7} ;ctrl F7, open Everything Search.
 ;SendKey(A_thishotkey, ,"nudge left")
 
+; numpadclear::
+; numpad5::openApp("AE_CApplication_17.5", "AfterFX.exe")
+; numpad5::Rctrl ;because I use it... well, as a ctrl key. baka.
+
 numpadclear::
-numpad5::openApp("AE_CApplication_17.5", "AfterFX.exe")
-;numpad5::Rctrl ;because I use it... well, as a ctrl key. baka.
+numpad5::
+send {numpad5}
+return
 
 numpadright::
 numpad6::openApp("ahk_class Photoshop", "Photoshop.exe")
@@ -777,8 +782,8 @@ return
 
 ; numpadAdd::openApp("ahk_class Adobe Media Encoder CC", "Adobe Media Encoder.exe") ;msgbox, , , num ADD, 0.5
 numpadAdd::openApp("ahk_class Notepad++", "notepad++.exe") ;msgbox, , , num ADD, 0.5
-; numpadEnter::switchToChrome()
-numpadEnter::switchToFirefox()
+numpadEnter::switchToChrome()
+; numpadEnter::switchToFirefox()
 
 numpaddel::
 numpadDot::
@@ -989,7 +994,7 @@ numpadDiv::
 numpadMult::
 numpadSub::
 numpadAdd::
-numpadEnter::return
+numpadEnter::
 numpadDot::
 
 #if				
@@ -1435,7 +1440,17 @@ Lwin::msgbox, LEFT win. you should NEVER be seeing this messagebox ;but this won
 
 SC073 up::preset("L 90 IRE websites") ;tooltip, AZIO [F24] LAlt -to-> SC073-International 1
 
-space::tooltip, ;this murders tooltips, lol.
+
+
+;space::tooltip, ;this murders tooltips, lol.
+
+space::Send {U+1F4FB}{space} ;temporarily the radio emoji for a tough video i am editing. 📻 📻 📻 📻 
+; space::Send {U+1F4FB}{space}ATC:{space}
+
+
+
+
+
 ; Ralt::msgbox, Ralt - doesnt work
 ; Rwin::msgbox, Right Win 
 ; Rshift::msgbox RIGHT SHIFT lol
@@ -1729,13 +1744,17 @@ return
 ;|__________________________________________________________|
 ;					(\__/)||
 ;					(•ㅅ•) ||
-;					/ 　 \づ|| 
+;					/   \づ|| 
 
 ;;;~~~~~~FUNCTION KEYS IN VARIOUS PROGRAMS~~~~
 
 #ifwinactive
 
 
+#ifwinactive ahk_class SUMATRA_PDF_FRAME
+F1::send ^+{tab} ;control shift tab, which goes to the next tab
+F2::send ^{tab} ;control tab, which goes to the previous tab
+F3::send ^w ;control w, which closes a tab
 
 
 ;;FIREFOX KEYS
@@ -2113,10 +2132,10 @@ SC064::back()
 
 ;macro key G16
 ;This WAS firefox, but I'm switching to Chrome, purely because it has a better multi-page screenshot function. (My old solution for multi-page screenshots in Firefox is no longer teneble.) And it DOES now have smart upscale, and has the nuke anything plugin working properly. Otherwise, I'd stick with firefox. 
-; ; ^F1::switchToFirefox()
-; ; +^F1::switchToOtherFirefoxWindow() ;^+F1 ^+{F1}
-^F1::switchToChrome()
-+^F1::switchToOtherChromeWindow() ;^+F1 ^+{F1}
+^F1::switchToFirefox()
++^F1::switchToOtherFirefoxWindow() ;^+F1 ^+{F1}
+; ^F1::switchToChrome()
+; +^F1::switchToOtherChromeWindow() ;^+F1 ^+{F1}
 
 ;macro key G17
 
@@ -2180,9 +2199,9 @@ Send #b{left}{left}{enter}
 Return
 
 #IfWinActive
-Joy1::msgbox you hit Joy1
-Joy2::msgbox you hit Joy2
-Joy3::msgbox you hit Joy3
+; Joy1::msgbox you hit Joy1
+; Joy2::msgbox you hit Joy2
+; Joy3::msgbox you hit Joy3
 ;I could never get any of these working
 
 #ifWinActive
@@ -2198,32 +2217,52 @@ Joy3::msgbox you hit Joy3
 ;----FIRST WE DO GLOBAL APPLICATION ASSIGNMENTS.-------
 #IfWinActive
 
-; ;F21::return ;I didn't have this here until 2020 04 15, so idk if I actually need it...
-
-; ;;;update for the above line: "F21::Return" MAY cause the stuck modifiers error? Here's the keyhistory:
-; 84  06C	s	d	0.48	F21            	
-; 71  03C	h	d	0.00	F2             	
-; 71  03C	s	u	0.02	F2             	
-; A2  01D	i	d	0.00	LControl      <? AHK automatic 	
-; 84  06C	s	u	0.00	F21           < it gets tangled inside F21...
-; A0  02A	i	d	0.00	LShift         	
-; 79  044	i	d	0.00	F10            	
-; 79  044	i	u	0.00	F10            	
-; A0  02A	i	u	0.00	LShift         	
-;										<Lcontrol should have been sent UP.
-; A0  02A	i	d	0.02	LShift         	<and this is the next command to be sent, and it is behaving normally.
-; 79  044	i	d	0.00	F10            	
-; 79  044	i	u	0.00	F10            	
-; A0  02A	i	u	0.00	LShift         	
-; ;and then notice how Lcontrol is NOT sent back up. Only down.
-
 
 ;macro key G1 on K95. IT'S MY UNIVERSAL SEARCH EVERYTHING-ER
 ;^+J::search() ;old shortcut
 F21 & F1::search() ;it will go straight to effectsPanelType() if Premiere is active.
 
 
+
+
 #IfWinActive, ahk_exe Adobe Premiere Pro.exe
+
+
+`::
+;this is tilde. Actually, backtick.
+;PREMIERE 2026 HAS A BUG WHERE IF YOU USE ` TO EXIT FROM A MAXIMIZED PROGRAM OR SOURCE MONITOR WHILE THE VIDEO IS PLAYING, THE PLAYHEAD WILL RETURN TO THE POINT ON THE TIMELINE WHERE YOU STARTED PLAYING THE VIDEO FROM. THIS IS UNUSUAL AND STUPID BEHAVIOR. MY WORKAROUND IS TO FORCE IT TO STOP PLAYING BEFORE MAKING THE WINDOW SMALLER, SO THAT AT LEAST i DON'T LOSE MY PLACE. THEN i DON'T HAVE TO REMEMBER TO DO IT MYSELF.
+;full screen panel detection code copied from monitorkeys()
+x := "1700"
+y := "500"
+
+ActiveHwnd := WinExist("A")
+windowWidth := CoordGetControl(x,y, ActiveHwnd)
+
+if (windowWidth < 2000) ;this means that the monitor is NOT maximized
+	{
+	;tooltip, no monitor is maximized
+	;SendRaw, `
+	send, {SC029} ;the tilde, but actually backtick key, since you're not holding SHIFT.
+	return
+	}
+else
+	{
+	sendinput, ^!+k ;assigned to SHUTTLE STOP. Though i dont like that it uses all the modifiers, which could become stuck - a persistent rare bug I have yet to squash
+	sleep 30
+	send, {SC029}
+	}
+
+return
+
+; ^+V::
+; ;I had a bunch of subtitle stuff I needed to put into my own, custom subtitles. I didn't want the defalt formatting. And CTRL SHIFT V is supposed to PASTE AS PLAIN TEXT with no formatting, but it doens't bloody work. So her we are doing it in AHK.
+; ;https://www.autohotkey.com/boards/viewtopic.php?t=92257
+; Clipboard := Clipboard
+; Send ^v
+; return
+
+
+
 ;;https://vakago-tools.com/premiere-pro-true-fullscreen-tutorial/
 ;Hotkey: Ctrl + Shift + F
 ^+F::
@@ -2260,6 +2299,14 @@ WinSet, Redraw ,, ahk_class Premiere Pro
 WinShow, ahk_class Premiere Pro
 
 return
+
+; numpadenter::
+; tooltip, yes we are here meow
+; msgbox, yes we are here meow
+; sendinput, {F10}
+; sendinput, {enter}
+; ;the normal numpad enter shortcut for window program monitor to fit just stopped working for some reason. ficing it here. i have F10 bound to that now...
+; return
 
 
 #ifWinActive
@@ -2620,6 +2667,7 @@ return
 ; return
 
 F5::clickTransformIcon2()
+;F5::return
 F6::cropClick()
 
 ;F7:: is export frame (to .png) - this is more likely to change.
@@ -2638,6 +2686,8 @@ send, c ;I have C assigned to "CLEAR" in Premiere's shortcuts panel.
 return
 
 ; F10:: IS FREE, but it was "effect controls" for awhile to debug a stuck modifiers issue.
+;UPDATE F10:: is temporarily "zoom program monitor to fit"
+
 ;;NOTE that F10 will induce menu acceleration if you DON'T have it assigned to anything, so you gotta make sure to avoid that.
 
 ;F11:: is Toggle Full Screen
@@ -2654,30 +2704,53 @@ return
 /*
 ;Premiere, Sorted by Macro key
 
+;When I say something like "F21 & F1," it means that F1 is WRAPPED in F21. In other words, the macro key (programmed in iCue) literally types:
+F21 down
+F1 down
+wait 5 milliseconds
+F1 up
+F21 up
+I tried it without the 5ms wait but it caused problems... maybe related to the stuck modifiers bug? I can't remember. Works much better this way, though it does mean I can't do any macros that keep going if you HOLD the key down, unlike, for example, the macro on bare F4, of someting like G8 which is just F18, which you can hold down while moving the mouse to change the horizontal anchor
+
+
+
+G1:  F21 & F1 - FIND BOX
+G2:  F21 & F2 - EASE IN & EASE OUT
+G3:  F21 & F3 - Play/pause even when premiere is not in focus
+
+G4:  F21 & F9 - Lumetri color 90 IRE (for making 100IRE websites dimmer)
+G5:  Nothing
+G6:  F16 - fast link
+
 G7:  F19 - V1 A1 locker
 G8:  F18 - Horizontal Anchor
 G9:  F17 - rotation
-G10: F21 & F9 - 90 IRE
+
+G10: F21 & F9 - +7db (I never use anymore)
 G11: F15 - Vertical Anchor
 G12: F14 - Scale
+
 G13: F13 - "Back" in a bin
+G14 to G18 are application switching keys.
 */
 
 /*
-;Premiere, sorted by Function key.
-G13: F13 - "Back" in a bin
+;Premiere, sorted by extended Function key.
+
+G13: F13 - "Back" in a bin. Outside premiere, a generic "back" almost everywhere.
 G12: F14 - Scale
 G11: F15 - Vertical Anchor
-	;F16 is free
-G7:  F17 - rotation
-G10: F18 - Horizontal Anchor
-G8:  F19 - V1 A1 locker
+G6: F16 is currently my fancy fast link for putting long tomecode-synced audio tracks with video clips.
+G9:  F17 - rotation
+G8:  F18 - Horizontal Anchor
+G7:  F19 - V1 A1 locker
 	;F20 is "Disable."
-G9:  F21 & F9 - add 7 gain. There are others.
+G9:  F21 wraps many other functions, as shown above.
+
 	;F22 is free??
 
-	;F23 is the K120 keyboard
-	;F24 is the Azio macro keyboard
+	;F23 is for wrapping the K120 keyboard
+	;F24 is for wrapping the Azio macro keyboard
 */
 
 #IfWinActive ahk_exe Adobe Premiere Pro.exe
@@ -2685,6 +2758,8 @@ G9:  F21 & F9 - add 7 gain. There are others.
 ;F13 - from macro key G13, "back" in windows mods script.
 
 ;~VK7DSC065:: ;Use this for F14 instead, if you have issues with cross-talk
+
+;Macro key G12
 ~F14::
 global VFXkey = "F14"
 instantVFX("scale")
@@ -2695,6 +2770,30 @@ return
 ~F15::
 global VFXkey = "F15" ;the VFXkey variable has to be defined NOW. IDK why.
 instantVFX("anchor_point_vertical")
+return
+
+#IfWinActive ahk_exe Adobe Premiere Pro.exe
+~F16::
+;copying this from Media_Stop beacsue I had to rapid press that instead of just holding it down; that was annoying.
+
+;unlink all video/audio or it won't work0
+;turn off video visibility before using to hugely speed this up.
+
+send, {down} ;go to next edit point
+;sleep 10
+;send, {w} ;ripple trim
+sleep 10
+send, u ;select clip at playhead
+sleep 10
+send, 0 ;link selection
+sleep 10
+
+
+; send, {down} ;go to next edit point
+; send, {w} ;ripple trim
+; send, u ;select clip at playhead
+; send, 0 ;link selection
+
 return
 
 ;F16 is not currently used for anything. free.
@@ -2765,7 +2864,10 @@ F21 & F4::
 sleep 11 ;you can remove this if only if you also remove the 10ms delay inside of iCue. Otherwise you get the stuck modifiers error. Edit: this may or may not be necessary now that I'm no longer using the traditional modifier keys.
 ;audioMonoMaker("left") ;this function doesn't work as well anymore and I don't need it as much lately.
 ; preset("50%") ; nah.
-preset("90 IRE")
+
+;preset("90 IRE")
+
+preset("radio buzz") ;temporarily need this here instead.
 return
 
 
@@ -2857,12 +2959,10 @@ return
 #IfWinActive ahk_exe Adobe Premiere Pro.exe
 ;cut single clip at cursor.
 Xbutton1::
-
 ;if you are NOT using EasyWindowDrag_(KDE).ahk then you can delete the 3 lines below.
 tellme := isPremiereUnderCursor(yesno)
 if (tellme = 0)
 	return
-
 
 send, ^!d ;ctrl alt d is DESELECT
 send, b ;blade tool
@@ -2877,6 +2977,19 @@ send, %currentTool%
 sleep 80 ;this is because I think my mouse is starting to fail and has some debounce issues. so it was sending double and triple clicks. Trying to slow it down
 return
 
+/* 
+#IfWinActive ahk_exe Adobe Premiere Pro.exe
+; make selected clip red -- using this now for zip tie tuning since they alternate A roll and B roll and I don't like reaching over to the numpad constantly.
+Xbutton1::
+; if you are NOT using EasyWindowDrag_(KDE).ahk then you can delete the 3 lines below.
+tellme := isPremiereUnderCursor(yesno)
+if (tellme = 0)
+	return
+
+send, {numpad5}
+
+return
+ */
 
 
 
@@ -2915,6 +3028,8 @@ if (tellme = 0)
 
 send, ^!d ;ctrl alt d is DESELECT
 send, v ;selection tool
+;CLICKING TO SELECT A CLIP NOW WILL PAUSE PLAYBACK IN PREMIERE 2026. IT DID NOT USED TO WORK THIS WAY. I FIND THIS TO BE QUITE ANNOYING. NOT SURE I CAN SCRIPT AN EFFECTIVE WORKAROUND...
+;EDIT: apparently it's the "toggle direct manipulation" button. I had to turn it on and off again. https://www.reddit.com/r/premiere/comments/1g5y828/playback_pauses_when_selecting_clip_in_timeline/
 send, {alt down}
 send, {lbutton}
 send, {alt up}
@@ -3004,6 +3119,29 @@ send, 0 ;link
 sleep 10
 tooltip,
 return
+
+
+
+; ;;;;script to link a bunch of audio to video. used for stuff like tiomecode.
+; Media_Stop::
+; ;;note to self, make sure all the stuff is first UNLINKED from all other stuff, or this won't work.
+; ;Also, be sure that LINKED SELECTION, the timeline option from the top right, is ON. only tyhen will you know this actually worked.
+; ;the other one, "insert or overwrite sequences as nests or induvidual clips," I usually leave OFF, but it doens't matter for this thingy.
+; tooltip, down
+; ;instant audio and video re-linker. press rapidly or hold down for a little while.
+; send, {down} ;go to next edit point
+; sleep 10
+; send, {w} ;ripple trim
+; tooltip, w
+; sleep 10
+; tooltip, u
+; send, u ;select clip at playhead
+; sleep 10
+; tooltip, 0 to link
+; send, 0 ;link
+; sleep 10
+; tooltip,
+; return
 
 
 

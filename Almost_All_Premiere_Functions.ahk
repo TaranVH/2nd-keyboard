@@ -506,7 +506,9 @@ Sendinput, %item%
 sleep 5
 
 ;;MouseMove, 62, 95, 0, R ;----------------------(for 150% UI.)
-MouseMove, 41, 63, 0, R ;----------------------(for 100% UI)
+;MouseMove, 41, 63, 0, R ;----------------------(for 100% UI, before Premiere 2026)
+
+MouseMove, 41, 70, 0, R ;----------------------(for 100% UI, before Premiere 2026)
 ;;relative to the position of the magnifying glass (established earlier,) this moves the cursor down and directly onto the preset's icon.
 ;;In my case, all of my presets are contained inside of folders, which themselves are inside the "presets" folder. Your preset's written name should be completely unique so that it is the first and only item.
 
@@ -670,7 +672,7 @@ prFocus(panel)
 ;PrFocus() allows you to have ONE place where you define your personal shortcuts to "focus" panels in Premiere. It also ensures that panels actually get into focus, and don't rotate through the sequences or anything like that.
 
 ; THERE IS A FULL VIDEO TUTORIAL THAT TEACHES YOU HOW TO USE THIS, STEP BY STEP.
-; [[[[[LINK TBD, IT'S NOT FINISHED JUST YET.]]]]]
+; https://youtu.be/T3vG8U5RoFw < maybe it's mentioned in here, IDK, but I'm not gonna make a tutorial just for this one funciton, so this is as good as you gonna get.
 
 ;For this function to work, you MUST Go to Premiere's Keyboard Shortcuts panel, and add the following keyboard shortcuts to the following commands:
 
@@ -1470,6 +1472,7 @@ clickTransformIcon2()
 {
 
 ;This function actually does everything that "Activate Direct Manipulation in Program Monitor" SHOULD do.
+; 2026: now it's called "Toggle Transform Direct Manipulation."
 
 
 
@@ -1481,24 +1484,26 @@ clickTransformIcon2()
 
 ;msgbox,,, %result%,0.7
 
-; ; ;the code below serves to save a lot of time in determining if a clip is selected or not.
-; ; ;prFocus("Effect Controls")
-; ; sendinput, {F10} ;highlights the effect controls
-; ; sleep 10
 
-; ; Send {tab}
-; ; ;msgbox,,, its after the tab,0.7
-; ; if (A_CaretX = "")
-; ; {
-	; ; ;No Caret (blinking vertical line) can be found. Therefore, no clip is selected.
-	; ; ;therefore, we will select the top clip at playhead using the code below:
+
+;the code below serves to save a lot of time in determining if a clip is selected or not.
+;prFocus("Effect Controls")
+sendinput, {F10} ;highlights the effect controls
+sleep 10
+
+Send {tab}
+;msgbox,,, its after the tab,0.7
+if (A_CaretX = "")
+{
+	;No Caret (blinking vertical line) can be found. Therefore, no clip is selected.
+	;therefore, we will select the top clip at playhead using the code below:
 	
-	; ; ;Send ^p ;"selection follows playhead," but this causes a windows mild error sound most of the time, wtf? So I'm gonna use another shortcut.
-	; ; Sendinput ^{F8} ;"selection follows playhead," alternative mapping for macros to use. (CTRL F8)
-	; ; sleep 15
-	; ; ;Send ^p
-	; ; Sendinput ^{F8}
-; ; }
+	;Send ^p ;"selection follows playhead," but this causes a windows mild error sound most of the time, wtf? So I'm gonna use another shortcut.
+	Sendinput ^{F8} ;"selection follows playhead," alternative mapping for macros to use. (CTRL F8)
+	sleep 15
+	;Send ^p
+	Sendinput ^{F8}
+}
 
 
 
@@ -1517,17 +1522,22 @@ SetKeyDelay, 0
 
 ; sendinput {F10} ;highlights the effect controls. F10 can be used to avoid the stuck modifiers bug. But It's best to put it on a higher function key that isn't actaully present on the keyboard. at the time of writing, F16 and F22 are still available.
 
-sendinput, {F22} ;In premiere's shortcuts, F22 is assigned to Application > Window > Effect Controls. This will bring focus to the Effect Controls panel, which is the same as clicking or middle clicking on it.
+sendinput, {F22} ;In premiere's shortcuts, F22 is assigned to Application > Window > Effect Controls. This will bring focus to the Effect Controls panel, which is the same as clicking or middle clicking on it. ....I do also have another shortcut, but since it involves CTRL ALT SHIFT all at once, I guess I have this one too, to avoid the stuck modifiers bug maybe?
 
 sleep 20
 MouseGetPos, xpos, ypos
 ControlGetPos, X, Y, Width, Height, DroverLord - Window Class3, ahk_class Premiere Pro, DroverLord - TabPanel Window ;This is the Effect controls panel. Info gotten from Window Spy. Your might be different. Be sure to check!!
 
-;X := X+85 ;150% ui. change these variables to match the icon's position on your screen
-;Y := Y+100 ;150% ui. change these variables to match the icon's position on your screen
+; X := X+56 ;100% ui
+; Y := Y+66 ;100% ui
 
-X := X+56 ;100% ui
-Y := Y+66 ;100% ui
+;X := X+85 ;150% ui. change these variables to match the "Motion" text's position on your screen
+;Y := Y+100 ;150% ui. change these variables to match the "Motion" text's position on your screen
+
+;; Those were the old values. They moved stuff around in 2026ish.
+
+X := X+74 ;100% ui, 2026
+Y := Y+90 ;100% ui, 2026
 
 MouseMove, X, Y, 0
 MouseClick, left
@@ -1536,15 +1546,16 @@ BlockInput, Off
 BlockInput, MouseMoveOff
 
 sleep 20
-sendinput, {F16} ;highlights the timeline, alternative key assignement. Note that this gets messed up if you have more than one timeline window!!
-;sendinput, ^!+3 ;highlights the timeline. Danger, this can sometimes change the sequence IF the effect controls were somehow not yet highlighted, or if some other script highlighted the timeline iguess?
+;sendinput, {F16} ;highlights the timeline, alternative key assignement. Note that this gets messed up if you have more than one timeline window!! ; EDIT: This shortcut was lost. EDIT 2: I guess I mean that premiere itself no longer supports it.
+
+sendinput, ^!+3 ;highlights the timeline. Danger, this can sometimes change the sequence IF the effect controls were somehow not yet highlighted, or if some other script highlighted the timeline iguess?
 ;sendinput, 9 ;highlights the timeline
 sleep 10
 sendinput, {F5} ;this is set to "show direct clip manipulation" or whatever in premiere. but it doens't work too well so this is just in case you've got a mogart sleected or something.
 ;the above line might not be needed and in fact is useless isnce the shortcut only works while on the timeline....
 sleep 10
 ;sendinput ^!+5 ;highlights the effect controls. This is so that if you hit COPY, it'll copy the motion effect, NOT a selected clip on the timeline.
-sendinput {F22} ;highlights the effect controls
+sendinput {F22} ;highlights the effect controls. EDIT: looks like I lost that shortcut. I'll put it back or use some other one just in case it fixes some edge case.
 
 }
 
@@ -1772,6 +1783,7 @@ if (colorr = "0x222222") ;for 100% ui
 	tooltip, color %colorr% means closed triangle. Will click and then SCALE SEARCH
 	blockinput, Mouse
 	Click XX, YY
+	;EDIT: HEY FUN FACT, THERE'S A SHORTCUT FOR THIS IN PREMIERE, "EXPAND VIDEO EFFECTS." i'M NOT GONNA USE IT FOR NOW THOUGH UNLESS i'M FORCED TO LATER BY AN UPDATE OR SOMETHING.
 	sleep 5
 	Return "untwirled"
 	;clickTransformIcon()
@@ -1840,7 +1852,7 @@ dontrestart = 0
 restartPoint:
 blockinput, sendandMouse
 blockinput, MouseMove
-blockinput, on
+blockinput, On
 
 ;fortunately, this whole thing is fast enough that i don't NEED to buffer keypresses. I can just fully block them while we wait. But here's a thread about that:
 ;https://autohotkey.com/board/topic/59606-input-buffer-during-blockinput/
@@ -1852,6 +1864,10 @@ blockinput, on
 prFocus("effect controls") ;essentially just hits CTRL ALT SHIFT 5 to highlight the effect controls panel.
 sleep 10
 
+;sleep 1000
+;tooltip so are the effect controls highlighted?
+;answer was yes
+;sleep 1000
 
 ; Send {tab}
 ; if (A_CaretX = "")
@@ -1864,8 +1880,8 @@ sleep 10
 ; }
 
 
-
-
+blockinput, MouseMove
+blockinput, On
 ;ToolTip, A, , , 2
 MouseGetPos Xbeginlol, Ybeginlol
 global Xbegin = Xbeginlol
@@ -1880,32 +1896,63 @@ ControlGetPos, Xcorner, Ycorner, Width, Height, DroverLord - Window Class3, ahk_
 ;these pixel numbers will be DIFFERENT depending upon the RESOLUTION and UI SCALING of your monitor(s)
 ; YY := Ycorner+99 ;ui 150%
 ; XX := Xcorner+19 ;ui 150%
-YY := Ycorner+66 ;ui 100%
-XX := Xcorner+13 ;ui 100%
+
+
+;ok, in premiere 2026, they changed the coordinate system, so not the equivalent of 0,0 is like, 10, 113. So I'll just add that and see if it matches what I get with window spy.
+
+;try NOTHING
+XX := Xcorner ;ui 100%
+YY := Ycorner ;ui 100%
+
+; ;try SCREEN
+; XX := Xcorner+26 ;ui 100%
+; YY := Ycorner+196 ;ui 100%
+
+;try WINDOW. EDIT: this is the right one to use.
+XX := Xcorner+34 ;ui 100%
+YY := Ycorner+204 ;ui 100%
+
+; ;try CLIENT
+; XX := Xcorner+26 ;ui 100%
+; YY := Ycorner+153 ;ui 100%
+
+; try subtracting their new offset
+XX := XX-10
+YY := YY-113
+
 
 MouseMove, XX, YY, 0
 sleep 10
 
+;msgbox, XX is %XX% and YY is %YY%
+
+
 PixelGetColor, colorr, XX, YY
 
 ; if (colorr = "0x353535") ;for 150% ui
-if (colorr = "0x222222") ;for 100% ui
+if (colorr = "0x959595") ;for 100% ui
 {
-	tooltip, color %colorr% means closed triangle. Will click and then SCALE SEARCH
-	blockinput, Mouse
+	tooltip, color %colorr% means closed triangle. Will click and then SEARCH FOR AN IMAGE
+	Blockinput, Mouse
+	Blockinput, MouseMove
+	Blockinput, On
 	Click XX, YY
 	sleep 5
-	clickTransformIcon()
+	;clickTransformIcon()
+	clickTransformIcon2()
 	findVFX(foobar)
 	Return
 }
 ;else if (colorr = "0x757575") ;for 150% ui. again, this values could be different for everyone. check with window spy. This color simply needs to be different from the color when the triangle is closed. it also cannot be the same as a normal panel color (1d1d1d or 232323)
-else if (colorr = "0x7A7A7A") ;for 100% ui
+else if (colorr = "0x929292") ;for 100% ui
 {
 	;tooltip, %colorr% means OPENED triangle. SEARCHING FOR SCALE
-	blockinput, Mouse
+	Blockinput, Mouse
+	Blockinput, MouseMove
+	Blockinput, On
 	sleep 5
-	clickTransformIcon()
+	;clickTransformIcon()
+	clickTransformIcon2()
 	findVFX(foobar)
 	;untwirled = 1
 	Return, untwirled
@@ -1913,6 +1960,10 @@ else if (colorr = "0x7A7A7A") ;for 100% ui
 else if (colorr = "0x1D1D1D" || colorr = "0x232323")
 	{
 	;tooltip, this is a normal panel color of 0x1d1d1d or %colorr%, which means NO CLIP has been selected ; assuming you didnt change your UI brightness. so we are going to select the top clip at playhead.
+	;sleep 1000
+	Blockinput, Mouse
+	Blockinput, MouseMove
+	Blockinput, On
 	;I should experiement with putting a "deselect all clips on the timeline" shortcut here...
 	Send ^p ;--- i have CTRL P set up to toggle "selection follows playhead," which I never use otherwise. ;this makes it so that only the TOP clip is selected.
 	sleep 10
@@ -1943,9 +1994,68 @@ Return ;from autoscaler part 1
 findVFX(foobar) ; searches for text inside of the Motion effect. requires an actual image.
 {
 ;tooltip, WTF
-;msgbox, now we are in findVFX
+;msgbox, now we are in findVFX. foobar is %foobar%
 sleep 5
 MouseGetPos xPos, yPos
+
+
+
+if (foobar = "scale")
+	{
+	MouseMove, xPos+50, yPos+40, 0
+	;msgbox what you think meow
+	Blockinput, Mouse
+	Blockinput, MouseMove
+	Blockinput, On
+	sleep 5
+	findHotText(foobar)
+	return
+	}
+
+if (foobar = "rotation")
+	{
+	MouseMove, xPos+50, yPos+102, 0
+	Blockinput, Mouse
+	Blockinput, MouseMove
+	Blockinput, On
+	;msgbox what you think meow %foobar%
+	sleep 5
+	findHotText(foobar)
+	return
+	}
+	
+if (foobar = "anchor_point")
+	{
+	MouseMove, xPos+50, yPos+122, 0
+	Blockinput, Mouse
+	Blockinput, MouseMove
+	Blockinput, On
+	;msgbox what you think meow %foobar%
+	sleep 5
+	findHotText(foobar)
+	return
+	}
+
+	
+if (foobar = "anchor_point_vertical")
+	{
+	MouseMove, xPos+50, yPos+122, 0
+	Blockinput, Mouse
+	Blockinput, MouseMove
+	Blockinput, On
+	;msgbox what you think meow %foobar%
+	sleep 5
+	findHotText(foobar)
+	return
+	}
+
+;; WE'RE GONNA SKIP THE STUFF BELOW, I COULD NOT MAKE IT WORK IN 2026
+;; WE'RE GONNA SKIP THE STUFF BELOW, I COULD NOT MAKE IT WORK IN 2026
+;; WE'RE GONNA SKIP THE STUFF BELOW, I COULD NOT MAKE IT WORK IN 2026
+return
+
+; MouseMove, xPos, yPos
+; msgbox, %xPos%, %yPos%
 ;CoordMode Pixel  ; Interprets the coordinates below as relative to the screen rather than the active window.
 
 /*
@@ -1960,7 +2070,11 @@ else if foobar = "anchor_point"
 ;something was wrong with using %A_WorkingDir% here. now fixed.
 
 ;ImageSearch, FoundX, FoundY, xPos-90, yPos, xPos+800, yPos+900, %A_WorkingDir%\%foobar%_D2019.png
-ImageSearch, FoundX, FoundY, xPos-90, yPos, xPos+800, yPos+900, %A_WorkingDir%\%foobar%_D2019_ui100.png
+
+ImageSearch, FoundX, FoundY, xPos-90, yPos, xPos+800, yPos+900, %A_WorkingDir%\%foobar%_D2026_ui100.png
+
+;ImageSearch, FoundX, FoundY, xPos-9000, yPos-9990, xPos+8000, yPos+9000, %A_WorkingDir%\%foobar%_D2026_ui100.png
+
 ;within 0 shades of variation (this is much faster)
 ;obviously, you need to take your own screenshot (look at mine to see what is needed) save as .png, and link to it from the line above.
 ;Again, your UI brightness might be different from mine! I now use the DEFAULT brightness.
@@ -1970,7 +2084,7 @@ if ErrorLevel = 1
 	{
 	;ImageSearch, FoundX, FoundY, xPos-30, yPos, xPos+1200, yPos+1200, *10 %A_WorkingDir%\%foobar%_D2019.png ;within 10 shades of variation (in case SCALE is fully extended with bezier handles, in which case, the other images are real hard to find because the horizontal seperating lines look a BIT different. But if you crop in really closely, you don't have to worry about this. so this part of the code is not really necessary execpt to expand the range to look.
 	;msgbox, whwhwuhuat
-	ImageSearch, FoundX, FoundY, xPos-30, yPos, xPos+1200, yPos+1200, *10 %A_WorkingDir%\%foobar%_D2019_ui100.png
+	ImageSearch, FoundX, FoundY, xPos-900, yPos-900, xPos+8000, yPos+9000, %A_WorkingDir%\%foobar%_D2026_ui100.png
 	}
 if ErrorLevel = 2
 	{
@@ -1991,6 +2105,9 @@ else
 	;msgbox, The %foobar% icon was found at %FoundX%x%FoundY%.
 	MouseMove, FoundX, FoundY, 0
 	;msgbox,,,moved to located text,1
+	Blockinput, Mouse
+	Blockinput, MouseMove
+	Blockinput, On
 	sleep 5
 	findHotText(foobar)
 	Return
@@ -2001,6 +2118,9 @@ else
 ;2d8ceb
 findHotText(foobar)
 {
+Blockinput, Mouse
+Blockinput, MouseMove
+Blockinput, On
 tooltip, ; removes any tooltips that might be in the way of the searcher.
 ; https://www.autohotkey.com/docs/commands/PixelSearch.htm
 ;CoordMode Pixel
@@ -2013,6 +2133,16 @@ if (foobar = "scale" ||  foobar = "anchor_point" || foobar = "rotation")
 	;PixelSearch, Px, Py, xxx+50, yyy, xxx+350, yyy+11, 0x3398EE, 30, Fast RGB ;this is searching to the RIGHT, looking the blueness of the scrubbable hot text. Unfortunately, it sees to start looking from right to left, so if your window is sized too small, it'll possibly latch onto the blue of the playhead/CTI.
 	PixelSearch, Px, Py, xxx+50, yyy, xxx+250, yyy+11, 0x2d8ceb, 30, Fast RGB ;this is searching to the RIGHT, looking the blueness of the scrubbable hot text. Unfortunately, it sees to start looking from right to left, so if your window is sized too small, it'll possibly latch onto the blue of the playhead/CTI. TEchnically, I could check to see the size of the Effect controls panel FIRST, and then allow the number that is currently 250 to be less than half that, but I haven't run into too much trouble so far...
 }
+
+else if (foobar = "anchor_point_vertical")
+{
+PixelSearch, Px, Py, xxx+50, yyy, xxx+250, yyy+11, 0x2d8ceb, 30, Fast RGB
+
+}
+
+
+;OLD CODE BELOW, DON'T USE
+/*
 else if (foobar = "anchor_point_vertical")
 {
 	tooltip, 0.00? ;(looking for that now)
@@ -2023,6 +2153,7 @@ else if (foobar = "anchor_point_vertical")
 	if ErrorLevel = 1
 		ImageSearch, Px, Py, xxx+50, yyy, xxx+800, yyy+100, *3 %A_WorkingDir%\anti-flicker-filter_000_D2019_2.png
 }
+*/
 
 ; ImageSearch, FoundX, FoundY, xPos-70, yPos, xPos+800, yPos+500, %A_WorkingDir%\anchor_point_D2017.png
 ; ImageSearch, FoundX, FoundY, xPos-70, yPos, xPos+800, yPos+500, %A_WorkingDir%\anti-flicker-filter_000.png
@@ -2037,6 +2168,9 @@ if ErrorLevel
 	}
 else
 	{
+	Blockinput, Mouse
+	Blockinput, MouseMove
+	Blockinput, On
 	;tooltip, A color within 30 shades of variation was found at X%Px% Y%Py%
 	;sleep 1000
     ;MsgBox, A color within 30 shades of variation was found at X%Px% Y%Py%.
@@ -2044,15 +2178,23 @@ else
 	{
 		
 		MouseMove, Px+10, Py+5, 0 ;moves the cursor onto the scrubbable hot text
+
+		Blockinput, Mouse
+		Blockinput, MouseMove
+		Blockinput, On
 		;msgbox, anything but anchor point vertical
 		;sleep 1000
 	}
 	else if (foobar = "anchor_point_vertical")
 	{
 		;msgbox,,,, about to move,0.5
-		MouseMove, Px+80, Py-20, 0 ;relative to the unrelated 0.00 text (which I've never changed,) this moves the cursor onto the SECOND variable for the anchor point... the VERTICAL number, rather than horizontal.
+		;MouseMove, Px+80, Py-20, 0 ;relative to the unrelated 0.00 text (which I've never changed,) this moves the cursor onto the SECOND variable for the anchor point... the VERTICAL number, rather than horizontal.
+		MouseMove, Px+50, Py+5, 0 ;relative to the unrelated 0.00 text (which I've never changed,) this moves the cursor onto the SECOND variable for the anchor point... the VERTICAL number, rather than horizontal.
 		;tooltip, where am I?
 		;sleep 2000
+		Blockinput, Mouse
+		Blockinput, MouseMove
+		Blockinput, On
 	}
 	Click down left
 	
@@ -2084,6 +2226,7 @@ else
 			resetFromAutoVFX(0) ;zero means, DO NOT click on the timeline to put the focus there.
 			return ;this return has to be here, or the function will continue on to the next loop! Agh, I didn't realize that for a long time, dumb!
 		}
+	
 	;Now we start the official loop, which will continue as long as the user holds down the VFXkey. They can now simply move the mouse to change the value of the hot text which has been automatically selected for them.
 	Loop
 		{
@@ -2134,6 +2277,9 @@ resetFromAutoVFX(clicky := 0)
 	;sleep 10
 	blockinput, off
 	blockinput, MouseMoveOff
+	
+	;Note that if this goes wrong and you get stuck, CTRL ALT DELETE or CTRL ALT ESC will always work, and you can shut down the AHK script instance.
+	
 	ToolTip, , , , 2
 	SetTimer, noTip, 333
 }
@@ -2145,6 +2291,9 @@ resetFromAutoVFX(clicky := 0)
 ;;;+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 ;46664444444613
 ;end of scripts from INSTANT RESCALE BUTTON script
+
+
+
 
 
 SendKey(theKEY, fun := "", sometext := ""){
@@ -2190,6 +2339,9 @@ if !WinActive("ahk_exe Adobe Premiere Pro.exe")
 ;Below is some code to pause/play the timeline in Premiere, when the application is NOT the active window (on top.) This means that I can be reading through the script, WHILE the video is playing, and play/pause as needed without having to switch back to premiere every single time.
 
 
+;msgbox, premiere is not active.
+
+
 
 ;WinGet, lolexe, ProcessName, A
 WinGetClass, lolclass, A ; "A" refers to the currently active window
@@ -2200,14 +2352,23 @@ if IsFunc("Keyshower") {
 	RetVal := Func.Call("[WC1] pause/play Premiere when not active",,1,-400) 
 }
 
+
+
+;/*
+
+
 ;Trying to bring focus to the TIMELINE itself is really dangerous and unpredictable, since its Class# is always changing, based upon how many sequences, and other panels, that might be open.
 
 ;ControlFocus, DroverLord - Window Class3,ahk_exe Adobe Premiere Pro.exe ;the problem wiht this is that a project panel on the 2nd monitor also can qualify
 
-ControlFocus, DroverLord - Window Class3,Adobe Premiere Pro 2022 ;this works because "Adobe Premiere Pro 2022" is found on the MAIN premiere window, but not the one on the 2nd or 3rd monitors.
+;ControlFocus, DroverLord - Window Class3, Adobe Premiere Pro.exe ;this works because "Adobe Premiere Pro 2026" is found on the MAIN premiere window, but not the one on the 2nd or 3rd monitors.
+ControlFocus, DroverLord - Window Class3, ahk_exe Adobe Premiere Pro.exe 
 
+
+;msgbox, here we are 2
 ;lol, had to update it from "2021" to "2022" cause it stopped working after I upgraded.
 
+;msgbox, is it in focus?
 
 ;;;;;;;;;ControlFocus, DroverLord - Window Class46,Adobe Premiere Pro 2022 ;after adding frame.io and gettyimages extensions, the window class of the timeline changed.
 
@@ -2239,18 +2400,29 @@ sleep 30
 
 ;NOTE: the "5" keystroke is sent to Premiere, but it will NOT show up in the keyhistory. I'm not sure why... i guess it has to do with ControlSend. Just FYI for debugging.
 ;ControlSend,DroverLord - Window Class3, ^+!5,ahk_exe Adobe Premiere Pro.exe ;this shortcut will highlight the EFFECT CONTROLS, which will NOT also stop playback of the source monitor, if it is already playing.
-ControlSend,DroverLord - Window Class3, ^+!5,Adobe Premiere Pro 2022 ;this shortcut will highlight the EFFECT CONTROLS, which will NOT also stop playback of the source monitor, if it is already playing.
+ControlSend,DroverLord - Window Class3, ^+!5, ahk_exe Adobe Premiere Pro.exe;this shortcut will highlight the EFFECT CONTROLS, which will NOT also stop playback of the source monitor, if it is already playing.
 sleep 40
 ;msgbox,,, srsly wtf,0.5
 ;msgbox,srsly wtf
 ;ControlSend,DroverLord - Window Class3, ^+!5,ahk_exe Adobe Premiere Pro.exe
-ControlSend,DroverLord - Window Class3, ^+!5,Adobe Premiere Pro 2022
+ControlSend,DroverLord - Window Class3, ^+!5, ahk_exe Adobe Premiere Pro.exe
 sleep 10 ;this asn't here at all for a long time. dunno if i really need it.
 
 ;FYI, {space} also doesn't show up in the keyhistory.
-ControlSend,,{space}, ahk_exe Adobe Premiere Pro.exe
+
+
+
+;*/
+
+
+ControlSend, ahk_parent,{space}, ahk_exe Adobe Premiere Pro.exe
+
+
+
+;ControlSend,,{space}, ahk_exe Adobe Premiere Pro.exe
 ;;;use either the ABOVE line, or the line BELOW. Can't say right now which is better...
 ;ControlSend,DroverLord - Window Class1,{space},ahk_exe Adobe Premiere Pro.exe
+
 ;even though we are sending the "SPACE" to a windowclass that (often) doesn't exist, because we already highlighted the effect controls, the "space" will go to the effect controls panel. USUALLY. Sometimes it still ends up playing some file in some bin.
 
 

@@ -27,6 +27,10 @@ Menu, Tray, Icon, imageres.dll, 90
 
 ;---------------------------------------------------------------------------------------
 
+/*
+
+;;ALL COLORS BELOW ARE FROM BEFORE THE 2025 UPDATE. I'M KEEPING THEM HERE BUT COMMENTED OUT.
+
 ;First, we define all the timeline's DEFAULT possible colors.
 ;(Note that your colors will be different if you changed the UI brightness inside preferences > appearance > brightness.)
 ;I used Window Spy (it comes with AHK) to detect the exact colors onscreen.
@@ -40,6 +44,24 @@ timeline6 = 0xE4E4E4 ;the color of a SELECTED blank space on the timeline, IN th
 timeline7 = 0xBEBEBE ;the color of a SELECTED blank space on the timeline, IN the in/out points, on an UNTARGETED track
 
 timeline8 = 0x1c1c1c ;NEW color as of 2024, of the NON TARGETED space between in/out points. UNFORTUNATELY, this is also the same color as the BINS in areas where there are no items, meaning now you can't right click to make new items and folders and stuff, and therefore, I must remove it from the list below. SUPER LAME.
+*/
+
+;;COLORS ABOVE ARE FROM BEFORE 2025
+
+
+;First, we define all the timeline's DEFAULT possible colors.
+;(Note that your colors will be different if you changed the UI brightness inside preferences > appearance > brightness.)
+;I used Window Spy (it comes with AHK) to detect the exact colors onscreen.
+timeline0 = 0x3F3F3F ;timeline color inside the in/out points ON a targeted track
+timeline1 = 0x3F3F3F ;timeline color inside the in/out points ON a targeted track
+timeline2 = 0x303030 ;timeline color of the separating LINES between targeted AND non targeted tracks inside the in/out points
+timeline3 = 0x191919 ;the timeline color inside in/out points on a NON targeted track
+timeline4 = 0x1D1D1D ;the color of the bare timeline NOT inside the in out points
+timeline5 = 0xE2E2E2 ;the color of a SELECTED blank space on the timeline, NOT in the in/out points
+timeline6 = 0xE7E7E7 ;the color of a SELECTED blank space on the timeline, IN the in/out points, on a TARGETED track
+timeline7 = 0xC1C1C1 ;the color of a SELECTED blank space on the timeline, IN the in/out points, on an UNTARGETED track
+
+
 
 
 
@@ -48,6 +70,9 @@ timeline8 = 0x1c1c1c ;NEW color as of 2024, of the NON TARGETED space between in
 
 #IfWinActive ahk_exe Adobe Premiere Pro.exe ;exact name was gotten from windowspy
 ;--------EVERYTHING BELOW THIS LINE WILL ONLY WORK INSIDE PREMIERE PRO!----------
+
+
+
 
 Rbutton::
 MouseGetPos X, Y
@@ -171,3 +196,9 @@ Return
 ; else
 	; return 1
 ; }
+
+
+~Rbutton & mbutton::Rbutton
+;~Mbutton & Rbutton::Rbutton
+;UNFORTUNATELY, in 2016, the base timeline color is the same color used on almost every other panel in premiere. (0x1D1D1D) Meaning that now if you use this script, the right click is effectively disabled everywhere else. This is no bueno. I wish they had kept the timeline colors unique. Now, I can detect the ACTIVE panel, (the one with the cyan outline around it) which Window Spy calls the "Focused Control," and that's pretty damn cool. ALSO, if I check "Follow Mouse" at the top, I can even detect the "Control Under Mouse Position," which tells me the name of a panel without it even needing to be active. That's great.
+;; HOWEVER, we have a problem. The names are constantly changing depending on how many panels you have open. Right now, my timeline is called ClassNN:	DroverLord - Window Class97 . So I'd have to have some extra macro that assigns a new name, that I can use after I move a panel and the name of this panel changes. Annoying but still might be worth it. ANYWAY, my current but crude solution is just gonna be middle clikc+right click = a right click. For those rare situations when you really do need a right click. It doesn't happen a lot - usually there's plenty that is not 1D1D1D that you can click on.
